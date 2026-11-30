@@ -18,39 +18,64 @@ Or open [the listing page](https://rionquosue.github.io/rirytools_vpm/) and pres
 
 ## Features
 
-- **Core Features**
-  - Automated GUID repair tool.
-      - Searches GIT commit history
-      - Caches GUID's for scene/prefab object references
-      - Allows the user to redirect the repair if automatic re-linking fails
-      - Allows the user to change all GUID's in a directory so they can manually repair a scene if required without losing work or overwriting existing work when importing an updated avatar file.
-  - Migration tool
-      - Replicates a lot of the behaviour present in Pumkin's avatar copier, but specifically shifts tooling to migrate from an old build to a new build.
-      - Fallbacks and repathing failsafes, scale detection, etc implemented to minimize human effort between release revisions.
-      - Repairs unpacked prefabs by re-linking source and applying scene overrides where able, preventing exploded mesh due to bone index errors.
-  - Icon capture tool
-      - Gives a repeatable, quick-action icon generator.
-      - Mostly useful for beta releases or personal avatars.
-      - Jobs can be repeated to re-capture each image and apply the effect stack automatically, moves previous captures to a _OLD<n> folder and links menus/prefabs by re-using the old GUID. Moved captures get a fresh GUID.
-      - Calls GestureManager to assemble a demo menu item to show the user how the icon will look applied to a menu.
-  - Import presets
+Tools are grouped as in the Main Menu (Tools > RiryTools > Main Menu). Full descriptions are in [Tools.md](https://github.com/Rionquosue/riryunityworkflow/blob/beta/docs/About/Tools.md).
+
+- **General Tools**
+  - Blendshape Sync
+      - Jobs copy a master mesh's blendshape weights to child meshes, by name or manual links, automatically or on demand; saved per scene.
+  - Import Presets
       - Allows the user to define every file within a folder with a Unity preset that will be applied automatically on import.
-      - Gives the ability to call tools like better FBX from .blend files.
-      - Automatic animation extraction before humanoid import rig is applied.
-  - Animation clean-up tools
+      - Gives the ability to call tools like Better FBX from .blend files.
+      - Automatic animation extraction before the humanoid import rig is applied (Extract Animations).
+  - Constraint Tools
+      - Train: drives a bone chain onto physics chains with VRC Parent Constraints and a Motion Time clip; start position None, All or Per bone.
+      - Bezier: rigs a bone chain to a cubic Bezier curve with VRC constraints.
+      - Insertable prop: a grabbable prop that slides back into its socket, or drops.
+      - Dual and Three axis detectors: contacts that read how far an object moves across a plane.
+  - AutoSync
+      - Commits and pushes the project with Git on save, rebasing onto new remote commits; Git LFS and large-file handling.
+  - PopUp Tools
+      - Avatar Migration Assistant
+          - Replicates a lot of the behaviour present in Pumkin's avatar copier, but specifically shifts tooling to migrate from an old build to a new build.
+          - Fallbacks and repathing failsafes, scale detection, etc implemented to minimize human effort between release revisions.
+          - Repairs unpacked prefabs by re-linking source and applying scene overrides where able, preventing exploded mesh due to bone index errors.
+          - Retargets the new avatar's animations through the object match.
+      - IconCap
+          - Gives a repeatable, quick-action icon generator.
+          - Mostly useful for beta releases or personal avatars.
+          - Jobs can be repeated to re-capture each image and apply the effect stack automatically, moves previous captures to a _OLD<n> folder and links menus/prefabs by re-using the old GUID. Moved captures get a fresh GUID.
+          - Calls GestureManager to assemble a demo menu item to show the user how the icon will look applied to a menu.
+      - Material Cleaner: removes texture slots, floats and colors a material's shader doesn't have, and clears textures that no longer exist.
+      - Prefab Cleaner: removes unused prefab overrides.
+      - GUID Regenerator, GUID Repair and the Broken Reference Checker
+          - Searches GIT commit history.
+          - Caches GUID's for scene/prefab object references.
+          - Allows the user to redirect the repair if automatic re-linking fails.
+          - Allows the user to change all GUID's in a directory so they can manually repair a scene if required without losing work or overwriting existing work when importing an updated avatar file.
+- **Menu Tools**
+  - Uses GestureManager to create an interactive menu in edit mode.
+  - Right click to move, rename, delete, change the order of, or assign an icon to menu items, or add new menus and controls.
+  - Automatically determines if a VRCFury Move or Reorder Menu Item or a hard repath is required; destructive variants edit the source directly.
+  - Parameter budget with and without VRCFury's Parameter Compressor.
+- **Animator Tools**
+  - Find and Replace: strings in animator state behaviours across an avatar's controllers.
+  - Clean Animation Keys
       - Imported animations extracted from a .blend or .fbx file often key every bone.
       - Removes all blank keys within a floating point tolerance of rest position ignoring non-zero or non-rest, adding a whitelist or manual remove function for things that are intended to be there.
-      - Allows for remapping or retargeting by calling HFCRed's animation repath tool.
-  - Menu layout tool
-      - Uses GestureManager to create an interactive menu in edit mode.
-      - Right click to move or rename menu paths.
-      - Automatically determines if VRCFury Move Menu or hard repath is required.
-      - Can assign icons by dragging and dropping them onto the menu item.
+  - Controller Cleaner: removes animator controller sub-assets nothing reaches.
+  - Extract Animations: pulls clips out of a model.
+- **Debug Tools**
+  - Refresh Scripts, Find Null References, Delete GUID Reference Cache, Stop Auto Game, Script Load Guard and Stop all tool scripts.
   - Menu mockup tool
       - Uses Flexbox style layout editing to arrange blocks.
       - Allows the user to mock-up a menu quickly.
       - Can be used to provide better direction in a feature request, or provide proper direction to clanker slave on how to lay it out (they suck at UI)
       - It is preferable to include one of the mockup yml files when requesting a feature.
+- **Right-click only**
+  - Hierarchy: Attach To, Invert Global Position, Find scripts that reference this.
+  - Project window: Find Unused Assets (moves or deletes a folder's unreferenced files).
+- **FTEmulator** (`com.riry.ftemulator`): a face tracking emulator for Play Mode, driven by VRCFaceTracking's OSC output, recordings or manual values, through Gesture Manager.
+- **Riry's Animator Templates** (`com.riry.animatortemplates`): animator templates (YGDR and MACS).
 
 # Disclosure:
 Much of the content of these tool repositories is vibe coded. I do review it, but I am not an amazing programmer. Use at your own discretion, I do not claim ownership of any of the machine generated code. You can copy, reuse, retool, or do whatever as you please. I only ask that you properly state that LLM generated code was used in the creation of whatever product you create out of this code.
