@@ -32,6 +32,9 @@ Tools are grouped as in the Main Menu (Tools > RiryTools > Main Menu). Full desc
       - Bezier: rigs a bone chain to a cubic Bezier curve with VRC constraints.
       - Insertable prop: a grabbable prop that slides back into its socket, or drops.
       - Dual and Three axis detectors: contacts that read how far an object moves across a plane.
+  - PhysBone and Contact Overview
+      - Every PhysBone, PhysBone Collider and Contact on an avatar, with the VRChat SDK's own counts for PC and Quest against their performance ranks.
+      - Removes empty and duplicate entries from PhysBones' collider lists.
   - AutoSync
       - Commits and pushes the project with Git on save, rebasing onto new remote commits; Git LFS and large-file handling.
   - PopUp Tools
@@ -57,6 +60,7 @@ Tools are grouped as in the Main Menu (Tools > RiryTools > Main Menu). Full desc
   - Right click to move, rename, delete, change the order of, or assign an icon to menu items, or add new menus and controls.
   - Automatically determines if a VRCFury Move or Reorder Menu Item or a hard repath is required; destructive variants edit the source directly.
   - Parameter budget with and without VRCFury's Parameter Compressor.
+  - Find Unused Params: Expression Parameters and animator parameters nothing uses, removed in one undo step; type mismatches listed.
 - **Animator Tools**
   - Find and Replace: strings in animator state behaviours across an avatar's controllers.
   - Clean Animation Keys
@@ -64,8 +68,10 @@ Tools are grouped as in the Main Menu (Tools > RiryTools > Main Menu). Full desc
       - Removes all blank keys within a floating point tolerance of rest position ignoring non-zero or non-rest, adding a whitelist or manual remove function for things that are intended to be there.
   - Controller Cleaner: removes animator controller sub-assets nothing reaches.
   - Extract Animations: pulls clips out of a model.
+  - Animation Path Repair: finds animation paths that no longer reach an object on the avatar (descriptor, VRCFury and Modular Avatar controllers, or chosen clips), suggests the closest object and repathes them.
 - **Debug Tools**
   - Refresh Scripts, Find Null References, Delete GUID Reference Cache, Stop Auto Game, Script Load Guard and Stop all tool scripts.
+  - Pipeline Manager Detach and Re-attach: saves and clears the avatar IDs in the open scenes, then puts back the ones VRChat confirms are yours.
   - Menu mockup tool
       - Uses Flexbox style layout editing to arrange blocks.
       - Allows the user to mock-up a menu quickly.
